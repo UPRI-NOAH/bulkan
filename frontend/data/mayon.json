@@ -1,6 +1,6 @@
 {
   "volcano": "mayon",
-  "syncedAt": "2026-11-29T01:00:18.314Z",
+  "syncedAt": "2026-11-30T01:00:12.397Z",
   "records": [
     {
       "DATE": "2022-08-21",
@@ -18719,6 +18719,18 @@
       "PDCEvents": 0,
       "SO2Flux": 1766,
       "PlumeHeight": 200,
+      "STALTA": "",
+      "eruption": 0
+    },
+    {
+      "DATE": "2026-11-29",
+      "AlertLevel": 3,
+      "VEQ": 10,
+      "VolcanicTremors": 0,
+      "Rockfall": 2,
+      "PDCEvents": 0,
+      "SO2Flux": 2652,
+      "PlumeHeight": "",
       "STALTA": "",
       "eruption": 0
     }
