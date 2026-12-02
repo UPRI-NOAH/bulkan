@@ -2,6 +2,566 @@
   "models": {
     "Kanlaon": [
       {
+        "id": "kanlaon_20261202_8am_6km",
+        "title": "Kanlaon 2 December 2026 · 8AM · 6 km plume",
+        "eruptionStart": "2026-12-02T00:00:00Z",
+        "runDate": "2026-12-01T08:28:00Z",
+        "scenario": {
+          "set": "kanlaon_20261202",
+          "setTitle": "Kanlaon 2 December 2026 Simulations",
+          "date": "2026-12-02",
+          "time": "8AM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261202_8am_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261202_8am_5km",
+        "title": "Kanlaon 2 December 2026 · 8AM · 5 km plume",
+        "eruptionStart": "2026-12-02T00:00:00Z",
+        "runDate": "2026-12-01T08:14:00Z",
+        "scenario": {
+          "set": "kanlaon_20261202",
+          "setTitle": "Kanlaon 2 December 2026 Simulations",
+          "date": "2026-12-02",
+          "time": "8AM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261202_8am_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261202_8am_4km",
+        "title": "Kanlaon 2 December 2026 · 8AM · 4 km plume",
+        "eruptionStart": "2026-12-02T00:00:00Z",
+        "runDate": "2026-12-01T08:10:00Z",
+        "scenario": {
+          "set": "kanlaon_20261202",
+          "setTitle": "Kanlaon 2 December 2026 Simulations",
+          "date": "2026-12-02",
+          "time": "8AM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261202_8am_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261202_8am_3km",
+        "title": "Kanlaon 2 December 2026 · 8AM · 3 km plume",
+        "eruptionStart": "2026-12-02T00:00:00Z",
+        "runDate": "2026-12-01T08:06:00Z",
+        "scenario": {
+          "set": "kanlaon_20261202",
+          "setTitle": "Kanlaon 2 December 2026 Simulations",
+          "date": "2026-12-02",
+          "time": "8AM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261202_8am_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261202_8am_2km",
+        "title": "Kanlaon 2 December 2026 · 8AM · 2 km plume",
+        "eruptionStart": "2026-12-02T00:00:00Z",
+        "runDate": "2026-12-01T08:03:00Z",
+        "scenario": {
+          "set": "kanlaon_20261202",
+          "setTitle": "Kanlaon 2 December 2026 Simulations",
+          "date": "2026-12-02",
+          "time": "8AM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261202_8am_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8pm_6km",
+        "title": "Kanlaon 1 December 2026 · 8PM · 6 km plume",
+        "eruptionStart": "2026-12-01T12:00:00Z",
+        "runDate": "2026-12-01T07:54:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8PM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261201_8pm_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8pm_5km",
+        "title": "Kanlaon 1 December 2026 · 8PM · 5 km plume",
+        "eruptionStart": "2026-12-01T12:00:00Z",
+        "runDate": "2026-12-01T07:50:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8PM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261201_8pm_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8pm_4km",
+        "title": "Kanlaon 1 December 2026 · 8PM · 4 km plume",
+        "eruptionStart": "2026-12-01T12:00:00Z",
+        "runDate": "2026-12-01T07:49:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8PM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261201_8pm_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8pm_3km",
+        "title": "Kanlaon 1 December 2026 · 8PM · 3 km plume",
+        "eruptionStart": "2026-12-01T12:00:00Z",
+        "runDate": "2026-12-01T07:47:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8PM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261201_8pm_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8pm_2km",
+        "title": "Kanlaon 1 December 2026 · 8PM · 2 km plume",
+        "eruptionStart": "2026-12-01T12:00:00Z",
+        "runDate": "2026-12-01T06:59:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8PM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261201_8pm_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8am_6km",
+        "title": "Kanlaon 1 December 2026 · 8AM · 6 km plume",
+        "eruptionStart": "2026-12-01T00:00:00Z",
+        "runDate": "2026-12-01T06:57:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8AM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261201_8am_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8am_5km",
+        "title": "Kanlaon 1 December 2026 · 8AM · 5 km plume",
+        "eruptionStart": "2026-12-01T00:00:00Z",
+        "runDate": "2026-12-01T06:55:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8AM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261201_8am_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8am_4km",
+        "title": "Kanlaon 1 December 2026 · 8AM · 4 km plume",
+        "eruptionStart": "2026-12-01T00:00:00Z",
+        "runDate": "2026-12-01T06:54:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8AM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261201_8am_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8am_3km",
+        "title": "Kanlaon 1 December 2026 · 8AM · 3 km plume",
+        "eruptionStart": "2026-12-01T00:00:00Z",
+        "runDate": "2026-12-01T06:51:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8AM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261201_8am_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261201_8am_2km",
+        "title": "Kanlaon 1 December 2026 · 8AM · 2 km plume",
+        "eruptionStart": "2026-12-01T00:00:00Z",
+        "runDate": "2026-12-01T06:45:00Z",
+        "scenario": {
+          "set": "kanlaon_20261201",
+          "setTitle": "Kanlaon 1 December 2026 Simulations",
+          "date": "2026-12-01",
+          "time": "8AM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261201_8am_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8pm_6km",
+        "title": "Kanlaon 30 November 2026 · 8PM · 6 km plume",
+        "eruptionStart": "2026-11-30T12:00:00Z",
+        "runDate": "2026-12-01T06:42:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8PM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261130_8pm_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8pm_5km",
+        "title": "Kanlaon 30 November 2026 · 8PM · 5 km plume",
+        "eruptionStart": "2026-11-30T12:00:00Z",
+        "runDate": "2026-12-01T06:41:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8PM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261130_8pm_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8pm_4km",
+        "title": "Kanlaon 30 November 2026 · 8PM · 4 km plume",
+        "eruptionStart": "2026-11-30T12:00:00Z",
+        "runDate": "2026-12-01T06:39:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8PM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261130_8pm_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8pm_3km",
+        "title": "Kanlaon 30 November 2026 · 8PM · 3 km plume",
+        "eruptionStart": "2026-11-30T12:00:00Z",
+        "runDate": "2026-12-01T06:36:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8PM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261130_8pm_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8pm_2km",
+        "title": "Kanlaon 30 November 2026 · 8PM · 2 km plume",
+        "eruptionStart": "2026-11-30T12:00:00Z",
+        "runDate": "2026-12-01T06:34:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8PM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261130_8pm_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8am_6km",
+        "title": "Kanlaon 30 November 2026 · 8AM · 6 km plume",
+        "eruptionStart": "2026-11-30T00:00:00Z",
+        "runDate": "2026-12-01T06:31:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8AM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261130_8am_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8am_5km",
+        "title": "Kanlaon 30 November 2026 · 8AM · 5 km plume",
+        "eruptionStart": "2026-11-30T00:00:00Z",
+        "runDate": "2026-12-01T06:28:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8AM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261130_8am_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8am_4km",
+        "title": "Kanlaon 30 November 2026 · 8AM · 4 km plume",
+        "eruptionStart": "2026-11-30T00:00:00Z",
+        "runDate": "2026-12-01T06:26:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8AM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261130_8am_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8am_3km",
+        "title": "Kanlaon 30 November 2026 · 8AM · 3 km plume",
+        "eruptionStart": "2026-11-30T00:00:00Z",
+        "runDate": "2026-12-01T06:19:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8AM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261130_8am_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261130_8am_2km",
+        "title": "Kanlaon 30 November 2026 · 8AM · 2 km plume",
+        "eruptionStart": "2026-11-30T00:00:00Z",
+        "runDate": "2026-12-01T06:16:00Z",
+        "scenario": {
+          "set": "kanlaon_20261130",
+          "setTitle": "Kanlaon 30 November 2026 Simulations",
+          "date": "2026-11-30",
+          "time": "8AM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261130_8am_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8pm_6km",
+        "title": "Kanlaon 29 November 2026 · 8PM · 6 km plume",
+        "eruptionStart": "2026-11-29T12:00:00Z",
+        "runDate": "2026-12-01T06:13:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8PM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261129_8pm_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8pm_5km",
+        "title": "Kanlaon 29 November 2026 · 8PM · 5 km plume",
+        "eruptionStart": "2026-11-29T12:00:00Z",
+        "runDate": "2026-12-01T06:11:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8PM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261129_8pm_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8pm_4km",
+        "title": "Kanlaon 29 November 2026 · 8PM · 4 km plume",
+        "eruptionStart": "2026-11-29T12:00:00Z",
+        "runDate": "2026-12-01T06:09:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8PM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261129_8pm_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8pm_3km",
+        "title": "Kanlaon 29 November 2026 · 8PM · 3 km plume",
+        "eruptionStart": "2026-11-29T12:00:00Z",
+        "runDate": "2026-12-01T06:07:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8PM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261129_8pm_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8pm_2km",
+        "title": "Kanlaon 29 November 2026 · 8PM · 2 km plume",
+        "eruptionStart": "2026-11-29T12:00:00Z",
+        "runDate": "2026-12-01T06:04:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8PM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261129_8pm_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8am_6km",
+        "title": "Kanlaon 29 November 2026 · 8AM · 6 km plume",
+        "eruptionStart": "2026-11-29T00:00:00Z",
+        "runDate": "2026-12-01T06:00:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8AM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261129_8am_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8am_5km",
+        "title": "Kanlaon 29 November 2026 · 8AM · 5 km plume",
+        "eruptionStart": "2026-11-29T00:00:00Z",
+        "runDate": "2026-12-01T05:59:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8AM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261129_8am_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8am_4km",
+        "title": "Kanlaon 29 November 2026 · 8AM · 4 km plume",
+        "eruptionStart": "2026-11-29T00:00:00Z",
+        "runDate": "2026-12-01T05:52:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8AM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261129_8am_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8am_3km",
+        "title": "Kanlaon 29 November 2026 · 8AM · 3 km plume",
+        "eruptionStart": "2026-11-29T00:00:00Z",
+        "runDate": "2026-12-01T05:43:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8AM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261129_8am_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261129_8am_2km",
+        "title": "Kanlaon 29 November 2026 · 8AM · 2 km plume",
+        "eruptionStart": "2026-11-29T00:00:00Z",
+        "runDate": "2026-12-01T04:50:00Z",
+        "scenario": {
+          "set": "kanlaon_20261129",
+          "setTitle": "Kanlaon 29 November 2026 Simulations",
+          "date": "2026-11-29",
+          "time": "8AM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261129_8am_2km.geojson"
+      },
+      {
+        "id": "kanlaon_20261128_8pm_6km",
+        "title": "Kanlaon 28 November 2026 · 8PM · 6 km plume",
+        "eruptionStart": "2026-11-28T12:00:00Z",
+        "runDate": "2026-12-01T04:21:00Z",
+        "scenario": {
+          "set": "kanlaon_20261128",
+          "setTitle": "Kanlaon 28 November 2026 Simulations",
+          "date": "2026-11-28",
+          "time": "8PM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261128_8pm_6km.geojson"
+      },
+      {
+        "id": "kanlaon_20261128_8pm_5km",
+        "title": "Kanlaon 28 November 2026 · 8PM · 5 km plume",
+        "eruptionStart": "2026-11-28T12:00:00Z",
+        "runDate": "2026-12-01T04:18:00Z",
+        "scenario": {
+          "set": "kanlaon_20261128",
+          "setTitle": "Kanlaon 28 November 2026 Simulations",
+          "date": "2026-11-28",
+          "time": "8PM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/kanlaon_20261128_8pm_5km.geojson"
+      },
+      {
+        "id": "kanlaon_20261128_8pm_4km",
+        "title": "Kanlaon 28 November 2026 · 8PM · 4 km plume",
+        "eruptionStart": "2026-11-28T12:00:00Z",
+        "runDate": "2026-12-01T04:07:00Z",
+        "scenario": {
+          "set": "kanlaon_20261128",
+          "setTitle": "Kanlaon 28 November 2026 Simulations",
+          "date": "2026-11-28",
+          "time": "8PM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261128_8pm_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261128_8pm_3km",
+        "title": "Kanlaon 28 November 2026 · 8PM · 3 km plume",
+        "eruptionStart": "2026-11-28T12:00:00Z",
+        "runDate": "2026-12-01T03:54:00Z",
+        "scenario": {
+          "set": "kanlaon_20261128",
+          "setTitle": "Kanlaon 28 November 2026 Simulations",
+          "date": "2026-11-28",
+          "time": "8PM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261128_8pm_3km.geojson"
+      },
+      {
+        "id": "kanlaon_20261128_8pm_2km",
+        "title": "Kanlaon 28 November 2026 · 8PM · 2 km plume",
+        "eruptionStart": "2026-11-28T12:00:00Z",
+        "runDate": "2026-12-01T03:46:00Z",
+        "scenario": {
+          "set": "kanlaon_20261128",
+          "setTitle": "Kanlaon 28 November 2026 Simulations",
+          "date": "2026-11-28",
+          "time": "8PM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261128_8pm_2km.geojson"
+      },
+      {
         "id": "kanlaon_20261128_8am_6km",
         "title": "Kanlaon 28 November 2026 · 8AM · 6 km plume",
         "eruptionStart": "2026-11-28T00:00:00Z",
