@@ -3777,6 +3777,76 @@
     ],
     "Mayon": [
       {
+        "id": "mayon_20261204_8am_6km",
+        "title": "Mayon 4 December 2026 · 8AM · 6 km plume",
+        "eruptionStart": "2026-12-04T00:00:00Z",
+        "runDate": "2026-12-06T02:34:00Z",
+        "scenario": {
+          "set": "mayon_20261204",
+          "setTitle": "Mayon 4 December 2026 Simulations",
+          "date": "2026-12-04",
+          "time": "8AM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/mayon_20261204_8am_6km.geojson"
+      },
+      {
+        "id": "mayon_20261204_8am_5km",
+        "title": "Mayon 4 December 2026 · 8AM · 5 km plume",
+        "eruptionStart": "2026-12-04T00:00:00Z",
+        "runDate": "2026-12-06T02:32:00Z",
+        "scenario": {
+          "set": "mayon_20261204",
+          "setTitle": "Mayon 4 December 2026 Simulations",
+          "date": "2026-12-04",
+          "time": "8AM",
+          "plumeKm": 5
+        },
+        "url": "./data/ash/mayon_20261204_8am_5km.geojson"
+      },
+      {
+        "id": "mayon_20261204_8am_4km",
+        "title": "Mayon 4 December 2026 · 8AM · 4 km plume",
+        "eruptionStart": "2026-12-04T00:00:00Z",
+        "runDate": "2026-12-06T02:30:00Z",
+        "scenario": {
+          "set": "mayon_20261204",
+          "setTitle": "Mayon 4 December 2026 Simulations",
+          "date": "2026-12-04",
+          "time": "8AM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/mayon_20261204_8am_4km.geojson"
+      },
+      {
+        "id": "mayon_20261204_8am_3km",
+        "title": "Mayon 4 December 2026 · 8AM · 3 km plume",
+        "eruptionStart": "2026-12-04T00:00:00Z",
+        "runDate": "2026-12-06T02:29:00Z",
+        "scenario": {
+          "set": "mayon_20261204",
+          "setTitle": "Mayon 4 December 2026 Simulations",
+          "date": "2026-12-04",
+          "time": "8AM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/mayon_20261204_8am_3km.geojson"
+      },
+      {
+        "id": "mayon_20261204_8am_2km",
+        "title": "Mayon 4 December 2026 · 8AM · 2 km plume",
+        "eruptionStart": "2026-12-04T00:00:00Z",
+        "runDate": "2026-12-06T02:28:00Z",
+        "scenario": {
+          "set": "mayon_20261204",
+          "setTitle": "Mayon 4 December 2026 Simulations",
+          "date": "2026-12-04",
+          "time": "8AM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/mayon_20261204_8am_2km.geojson"
+      },
+      {
         "id": "mayon_20261103T0022Z_run20261103T0156Z",
         "title": "Mayon 3 November 2026 Eruption",
         "eruptionStart": "2026-11-03T00:22:00Z",
