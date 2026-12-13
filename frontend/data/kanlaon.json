@@ -1,6 +1,6 @@
 {
   "volcano": "kanlaon",
-  "syncedAt": "2026-12-12T10:00:07.486Z",
+  "syncedAt": "2026-12-13T01:00:19.090Z",
   "records": [
     {
       "DATE": "2021-09-15",
@@ -22860,6 +22860,18 @@
       "SO2Flux": 951,
       "PlumeHeight": 75,
       "STALTA": 1.3033033033033032,
+      "eruption": 0
+    },
+    {
+      "DATE": "2026-12-12",
+      "AlertLevel": 2,
+      "VEQ": 27,
+      "VolcanicTremors": "",
+      "Rockfall": "",
+      "PDCEvents": "",
+      "SO2Flux": 1087,
+      "PlumeHeight": 75,
+      "STALTA": 1.9190031152647973,
       "eruption": 0
     }
   ]
