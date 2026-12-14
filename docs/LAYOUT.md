@@ -29,7 +29,7 @@
 │       └── hazard_zones.json + hazard/*.geojson    (produced by scripts)
 ├── scripts/
 │   ├── sync-sheets.mjs    Node 20 script: Google Sheets API → JSON
-│   ├── build-ash-deposits.mjs  Ash3d shapefiles (Google Drive) → GeoJSON
+│   ├── build-ash-deposits.mjs  Ash3d shapefiles (Google Drive) → GeoJSON, only when changed
 │   ├── build-hazard-zones.mjs  hazard zone shapefiles (Google Drive) → GeoJSON
 │   ├── drive.mjs / shapefile.mjs  Drive listing and shapefile reading for both builders
 │   ├── google-auth.mjs    service-account token for all scripts
@@ -37,10 +37,11 @@
 │   └── package.json
 ├── tests/
 │   ├── smoke.mjs          headless browser check used by CI
+│   ├── ash-build.test.mjs + fake-drive.mjs  ash build tests against a fake Drive
 │   └── package.json
 ├── docs/                  layout, architecture and progress notes
 └── .github/workflows/
-    ├── ci.yml             pull request: syntax check + browser smoke test
+    ├── ci.yml             pull request: syntax check, ash build tests, browser smoke test
     ├── sync-data.yml      cron: daily sheet pull → validates → commits data/*.json
     ├── deploy-pages.yml   push: deploys frontend/ to GH Pages
     └── monitor.yml        cron: fails if the live data is stale

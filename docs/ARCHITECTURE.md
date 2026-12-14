@@ -53,6 +53,19 @@ node build-ash-deposits.mjs --local <dir>
 
 The daily sync runs this too. If Drive can't be read, the last published models stay up.
 
+Each run lists the Drive folders first and stops with `no changes` if nothing was added, removed or replaced since the last build on that machine. Otherwise it downloads only the files it hasn't seen. Originals and the last build's state are kept in `scripts/.cache/ash/` (not committed); deleting that folder is safe and makes the next run download everything. GitHub Actions starts without it, so it always does a full build.
+
+| Option | Use it to |
+|---|---|
+| `--force` | Rebuild even if nothing changed. Not needed after editing the build script or `shapefile.mjs`; that is detected. |
+| `--allow-removals` | Publish after deleting many simulations from Drive on purpose |
+
+Pass options after `--`: `npm run ash -- --force`.
+
+- **Removal check:** if a volcano would lose more than 10% of its published models, the build fails and changes nothing, because a folder that is no longer shared can look empty. Check the folder's sharing first, then use `--allow-removals` if the deletion was intended.
+- **Same run uploaded twice:** the newest upload is used and the log says so.
+- **Shared drive queries:** listing several folders in one request needs `corpora=allDrives`. Without it Drive returns no files and no error.
+
 ### Hazard zone build
 
 Zones change rarely, so they are **not** rebuilt by the daily sync. After new shapefiles are uploaded, rebuild locally and commit the output through a pull request; merging it to `main` redeploys the site:
@@ -85,9 +98,11 @@ Check the log for skipped files and `git diff --stat frontend/data/hazard` befor
 
 | Check | Runs | Fails when | Effect |
 |---|---|---|---|
-| **CI** (`ci.yml`) | Every pull request into `main` | A script has a syntax error, the site throws a JS error on load, or a local file is missing | Red X on the PR; merging is not blocked |
+| **CI** (`ci.yml`) | Every pull request into `main` | A script has a syntax error, an ash build test fails, the site throws a JS error on load, or a local file is missing | Red X on the PR; merging is not blocked |
 | **Data validation** (`npm run validate`) | Daily sync, before the commit | A volcano has no records, loses more than 10% of its records, or has a `DATE` that can't be parsed | Nothing is committed, so the last good snapshots stay live |
 | **Freshness monitor** (`monitor.yml`) | Every 6 hours | The site is unreachable, or a volcano's `syncedAt` is more than 30 hours old | The workflow fails and GitHub sends a failure email |
+
+The ash build tests (`tests/ash-build.test.mjs`) run the real script against a fake Drive, so they need no Google key. Run them locally from `scripts/` with `npm test`.
 
 Run the smoke test locally:
 
@@ -99,7 +114,7 @@ npx playwright install chromium
 node smoke.mjs
 ```
 
-Validation covers the three volcano snapshots only. A failed ash or hazard zone build shows as a failed step in the sync log and keeps the last published models and zones.
+Validation covers the three volcano snapshots only; the ash build has its own [removal check](#ash-deposit-build). A failed ash or hazard zone build shows as a failed step in the sync log and keeps the last published models and zones.
 
 The monitor checks GitHub Pages by default. If the site moves, set the `SITE_URL` repository variable (**Settings → Secrets and variables → Actions → Variables**) to the new address, without a trailing slash.
 
