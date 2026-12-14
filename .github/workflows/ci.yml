@@ -28,3 +28,4 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           node smoke.mjs
+          node ash-refresh.mjs

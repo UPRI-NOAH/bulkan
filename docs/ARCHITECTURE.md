@@ -136,6 +136,17 @@ Common errors:
 | `403 The caller does not have permission` | file not shared with the service account |
 | `400 This operation is not supported for this document` | file is an `.xlsx`, not a Google Sheet |
 
+## Ash simulation refresh
+
+An open page downloads `ash_deposits.json` again every 60 seconds (`REFRESH_MS` in `frontend/js/ash-deposit.js`), so newly published simulations appear without a reload. A hidden tab doesn't check; it catches up as soon as it is shown.
+
+- **Nothing new:** nothing is redrawn.
+- **New simulations:** the calendar and the Time / Plume height toggles are updated. The map moves to the newest date only if the user hasn't picked one.
+- **Corrected simulation:** the map is redrawn if the one on screen has a new entry in the list, such as a new run date. A corrected file with an identical entry shows after a reload.
+- **Failed check:** the current map stays up and the next check tries again.
+
+Only the ash panel refreshes. Monitoring data and hazard zones still load once per page view. `tests/ash-refresh.mjs` covers this; run it the same way as the smoke test.
+
 ## Map tile lines
 
 Both maps (Risk Zones and the ash deposit map) import `frontend/js/leaflet-tiles.js`, which removes thin white lines that otherwise run along the edges of the OpenStreetMap tiles.
