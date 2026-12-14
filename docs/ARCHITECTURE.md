@@ -2,14 +2,26 @@
 
 [← README](../README.md) · [Layout](LAYOUT.md) · [Progress](PROGRESS.md)
 
-The site is static: `frontend/` is served as-is from GitHub Pages and reads JSON/GeoJSON snapshots from `frontend/data/`. Node scripts in `scripts/` produce those snapshots from Google Sheets and Google Drive, and GitHub Actions run them, validate the output, commit it and redeploy.
+The site is static: `frontend/` is served as-is and reads JSON/GeoJSON snapshots from `frontend/data/`. Node scripts in `scripts/` produce those snapshots from Google Sheets and Google Drive. Timers on the UPRI server run them and push the results to `main`; see [Scheduled jobs](#scheduled-jobs). GitHub Pages redeploys on each push, and the server also serves its own copy internally.
 
 ```
 Google Sheets ──sync-sheets.mjs──────────► data/{kanlaon,mayon,taal}.json ─┐
 Drive (Ash3d) ──build-ash-deposits.mjs───► data/ash_deposits.json + ash/   ├─► GitHub Pages ─► browser
 Drive (zones) ──build-hazard-zones.mjs───► data/hazard_zones.json + hazard/┘
-                 (manual, not in daily sync)
+                 (manual, not scheduled)
 ```
+
+## Scheduled jobs
+
+| Job | Runs | Does |
+|---|---|---|
+| Data sync | 09:00 and 18:00 PH | Sheets and ash builds, validation, commit, push |
+| Ash sync | Every 5 minutes | Ash build; commits and pushes only if simulations changed |
+| Pull | Every 5 minutes | Brings merged changes from `main` to the server's copy |
+
+They are systemd timers on the server and share one lock, so they never run at the same time. The 09:00 sync follows the source sheets' refresh at about 08:30.
+
+The `sync-data.yml` workflow does the same as the data sync. It is kept as a backup and is **disabled** while the server does the job. Enable it only if the server is down, and never run both.
 
 ## Run locally
 
@@ -51,7 +63,7 @@ node build-ash-deposits.mjs --local <dir>
 # writes frontend/data/ash/*.geojson and frontend/data/ash_deposits.json
 ```
 
-The daily sync runs this too. If Drive can't be read, the last published models stay up.
+The ash sync runs this every 5 minutes, and the data sync runs it too. If Drive can't be read, the last published models stay up.
 
 Each run lists the Drive folders first and stops with `no changes` if nothing was added, removed or replaced since the last build on that machine. Otherwise it downloads only the files it hasn't seen. Originals and the last build's state are kept in `scripts/.cache/ash/` (not committed); deleting that folder is safe and makes the next run download everything. GitHub Actions starts without it, so it always does a full build.
 
@@ -68,7 +80,7 @@ Pass options after `--`: `npm run ash -- --force`.
 
 ### Hazard zone build
 
-Zones change rarely, so they are **not** rebuilt by the daily sync. After new shapefiles are uploaded, rebuild locally and commit the output through a pull request; merging it to `main` redeploys the site:
+Zones change rarely, so they are **not** rebuilt on a schedule. After new shapefiles are uploaded, rebuild locally and commit the output through a pull request; merging it to `main` redeploys the site:
 
 ```bash
 cd scripts
@@ -91,15 +103,15 @@ Check the log for skipped files and `git diff --stat frontend/data/hazard` befor
 
 1. Push to a GitHub repo (`main` branch).
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The `deploy-pages.yml` workflow publishes `frontend/` on every push to `main` and after a successful data sync.
-4. The `sync-data.yml` workflow runs daily at 01:00 UTC (09:00 PH time, ~30 min after the source sheets refresh) and commits refreshed snapshots. You can trigger it manually from the Actions tab. It needs the `GDRIVE_SA_KEY` repository secret.
+3. The `deploy-pages.yml` workflow publishes `frontend/` on every push to `main` that changes it, including the server's data commits, and after the backup sync.
+4. The backup `sync-data.yml` workflow needs the `GDRIVE_SA_KEY` repository secret.
 
 ## Checks and monitoring
 
 | Check | Runs | Fails when | Effect |
 |---|---|---|---|
 | **CI** (`ci.yml`) | Every pull request into `main` | A script has a syntax error, an ash build test fails, the site throws a JS error on load, or a local file is missing | Red X on the PR; merging is not blocked |
-| **Data validation** (`npm run validate`) | Daily sync, before the commit | A volcano has no records, loses more than 10% of its records, or has a `DATE` that can't be parsed | Nothing is committed, so the last good snapshots stay live |
+| **Data validation** (`npm run validate`) | Data sync, before the commit | A volcano has no records, loses more than 10% of its records, or has a `DATE` that can't be parsed | Nothing is committed, so the last good snapshots stay live |
 | **Freshness monitor** (`monitor.yml`) | Every 6 hours | The site is unreachable, or a volcano's `syncedAt` is more than 30 hours old | The workflow fails and GitHub sends a failure email |
 
 The ash build tests (`tests/ash-build.test.mjs`) run the real script against a fake Drive, so they need no Google key. Run them locally from `scripts/` with `npm test`.
@@ -114,7 +126,7 @@ npx playwright install chromium
 node smoke.mjs
 ```
 
-Validation covers the three volcano snapshots only; the ash build has its own [removal check](#ash-deposit-build). A failed ash or hazard zone build shows as a failed step in the sync log and keeps the last published models and zones.
+Validation covers the three volcano snapshots only; the ash build has its own [removal check](#ash-deposit-build). A failed ash build is reported in the server's log and keeps the last published models. The freshness monitor doesn't cover ash simulations.
 
 The monitor checks GitHub Pages by default. If the site moves, set the `SITE_URL` repository variable (**Settings → Secrets and variables → Actions → Variables**) to the new address, without a trailing slash.
 
@@ -139,7 +151,7 @@ All scripts authenticate as one Google Cloud service account. Its JSON key is th
 - **Sharing:** share each sheet and each Ash3d and hazard zone Drive folder with the service account's `client_email` (Viewer).
 - **APIs:** the **Google Sheets API** and **Google Drive API** must both be enabled in the service account's project.
 - **Native Sheets only:** an uploaded `.xlsx` can't be read by the Sheets API; convert it with *File → Save as Google Sheets*.
-- **Cost:** both APIs are free; usage (a few requests a day) is far below quota.
+- **Cost:** both APIs are free; usage (mostly the ash sync's few requests every 5 minutes) is far below quota.
 - **Rotating the key:** create a new key on the service account, replace the secret, then delete the old key.
 
 Common errors:

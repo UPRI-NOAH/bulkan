@@ -43,7 +43,7 @@
 ├── docs/                  layout, architecture and progress notes
 └── .github/workflows/
     ├── ci.yml             pull request: syntax check, ash build tests, browser smoke test
-    ├── sync-data.yml      cron: daily sheet pull → validates → commits data/*.json
+    ├── sync-data.yml      backup for the server's data sync (disabled)
     ├── deploy-pages.yml   push: deploys frontend/ to GH Pages
     └── monitor.yml        cron: fails if the live data is stale
 ```
