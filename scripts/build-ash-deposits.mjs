@@ -9,17 +9,30 @@
 // Auth: GDRIVE_SA_KEY = the service account's JSON key (folders shared with it).
 // Local testing: `node build-ash-deposits.mjs --local <dir>` reads
 // <dir>/<Volcano>/ instead of Drive.
-import { writeFile, mkdir, rm } from 'node:fs/promises';
+//
+// Stops early when nothing on Drive changed since the last build here, and only
+// downloads files it hasn't seen (kept in scripts/.cache/ash). Options:
+//   --force           rebuild even if nothing changed
+//   --allow-removals  publish even if a volcano loses many models
+import { createHash } from 'node:crypto';
+import { access, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { getAccessToken } from './google-auth.mjs';
-import { driveSource, localSource } from './drive.mjs';
+import { cachedSource, driveSource, localSource } from './drive.mjs';
 import { ext, stem, unzip, readDbf, readShp as readShapes } from './shapefile.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const DATA_DIR = join(__dirname, '..', 'frontend', 'data');
+// The environment variables let the tests write to a temporary folder.
+const DATA_DIR = process.env.ASH_DATA_DIR || join(__dirname, '..', 'frontend', 'data');
 const OUT_DIR = join(DATA_DIR, 'ash');
 const MANIFEST = join(DATA_DIR, 'ash_deposits.json');
+const CACHE_DIR = process.env.ASH_CACHE_DIR || join(__dirname, '.cache', 'ash');
+const STATE = join(CACHE_DIR, 'state.json');
+
+const PARALLEL_DOWNLOADS = 8;
+// Same limit as the volcano snapshots in validate-data.mjs.
+const MAX_MODEL_LOSS = 0.1;
 
 const DRIVE_FOLDERS = {
   Kanlaon: '1S_QKDfhzlo2fQkKH_gh7GMRJ_rL0j5IB',
@@ -56,36 +69,110 @@ function pairShapefiles(files) {
   });
 }
 
-async function collect(source, folderId, path) {
-  const files = await source.list(folderId);
+// The shapefiles and zips to read under a folder, without downloading them.
+function findUploads(tree, folderId, volcano, path = volcano) {
+  const files = tree.get(folderId);
   const found = [];
   for (const { shp, dbf } of pairShapefiles(files)) {
     if (!dbf) { console.warn(`[skip] ${path}/${shp.name}: no matching .dbf`); continue; }
-    found.push({
+    found.push({ volcano, path, shp, dbf, uploaded: shp.createdTime });
+  }
+  for (const zip of files.filter(f => ext(f.name) === 'zip')) {
+    found.push({ volcano, path, zip, uploaded: zip.createdTime });
+  }
+  for (const sub of files.filter(f => f.isFolder)) {
+    found.push(...findUploads(tree, sub.id, volcano, `${path}/${sub.name}`));
+  }
+  return found;
+}
+
+async function readUpload(source, { path, shp, dbf, zip }) {
+  if (shp) {
+    return [{
       origin: `${path}/${shp.name}`,
       shp: await source.download(shp),
       dbf: await source.download(dbf),
       fileTime: shp.modifiedTime || shp.createdTime,
+    }];
+  }
+  const found = [];
+  const entries = unzip(await source.download(zip));
+  const names = Object.keys(entries).filter(n => !n.startsWith('__MACOSX'));
+  for (const name of names.filter(n => ext(n) === 'shp')) {
+    const dbf = names.find(n => ext(n) === 'dbf' && n.slice(0, -4).toLowerCase() === name.slice(0, -4).toLowerCase());
+    if (!dbf) { console.warn(`[skip] ${path}/${zip.name}:${name}: no matching .dbf`); continue; }
+    found.push({
+      origin: `${path}/${zip.name}:${name}`,
+      shp: entries[name].data,
+      dbf: entries[dbf].data,
+      fileTime: entries[name].mtime,
     });
   }
-  for (const zip of files.filter(f => ext(f.name) === 'zip')) {
-    const entries = unzip(await source.download(zip));
-    const names = Object.keys(entries).filter(n => !n.startsWith('__MACOSX'));
-    for (const name of names.filter(n => ext(n) === 'shp')) {
-      const dbf = names.find(n => ext(n) === 'dbf' && n.slice(0, -4).toLowerCase() === name.slice(0, -4).toLowerCase());
-      if (!dbf) { console.warn(`[skip] ${path}/${zip.name}:${name}: no matching .dbf`); continue; }
-      found.push({
-        origin: `${path}/${zip.name}:${name}`,
-        shp: entries[name].data,
-        dbf: entries[dbf].data,
-        fileTime: entries[name].mtime,
-      });
-    }
-  }
-  for (const sub of files.filter(f => f.isFolder)) {
-    found.push(...await collect(source, sub.id, `${path}/${sub.name}`));
-  }
   return found;
+}
+
+async function readUploads(source, uploads) {
+  const results = new Array(uploads.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: PARALLEL_DOWNLOADS }, async () => {
+    while (next < uploads.length) {
+      const i = next++;
+      results[i] = await readUpload(source, uploads[i]);
+    }
+  }));
+  return results;
+}
+
+// ── Detecting changes ───────────────────────────────────────────────────────
+
+const sha256 = data => createHash('sha256').update(data).digest('hex');
+
+// Changes when an upload is added, removed, renamed, moved or replaced, or when
+// the code that converts them changes.
+async function fingerprint(uploads) {
+  const describe = f => f && [f.id, f.name, f.md5Checksum, f.createdTime, f.modifiedTime];
+  const list = uploads.map(u => JSON.stringify([u.path, describe(u.shp), describe(u.dbf), describe(u.zip)])).sort();
+  const code = await Promise.all(['build-ash-deposits.mjs', 'shapefile.mjs'].map(f => readFile(join(__dirname, f), 'utf8')));
+  return sha256(JSON.stringify([list, code]));
+}
+
+// True if this Drive state was already built and that output is still in place
+// (a git pull or restore can replace it).
+async function isBuilt(print) {
+  try {
+    const state = JSON.parse(await readFile(STATE, 'utf8'));
+    const manifest = await readFile(MANIFEST, 'utf8');
+    if (state.fingerprint !== print || state.manifest !== sha256(manifest)) return false;
+    const entries = Object.values(JSON.parse(manifest).models).flat();
+    await Promise.all(entries.map(m => access(join(OUT_DIR, `${m.id}.geojson`))));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// An unshared folder can look empty rather than fail, so a large drop stops the
+// build instead of unpublishing models.
+async function checkRemovals(models) {
+  const text = await readFile(MANIFEST, 'utf8').catch(() => null);
+  if (!text) return;
+  const published = JSON.parse(text).models;
+  const drops = Object.entries(models)
+    .map(([volcano, list]) => ({ volcano, before: published[volcano]?.length ?? 0, after: list.length }))
+    .filter(({ before, after }) => after < before * (1 - MAX_MODEL_LOSS));
+  if (!drops.length) return;
+  throw new Error(`${drops.map(d => `${d.volcano} would drop from ${d.before} to ${d.after} models`).join('; ')}. `
+    + 'Nothing was changed. If the files were removed on purpose, run again with --allow-removals.');
+}
+
+// ── Writing ─────────────────────────────────────────────────────────────────
+
+// Renamed into place so the live site never serves a half-written file.
+async function writeIfChanged(path, text) {
+  if (await readFile(path, 'utf8').catch(() => null) === text) return false;
+  await writeFile(`${path}.tmp`, text);
+  await rename(`${path}.tmp`, path);
+  return true;
 }
 
 // ── Conversion ──────────────────────────────────────────────────────────────
@@ -197,22 +284,42 @@ function convert(volcano, { origin, shp, dbf, fileTime }) {
 async function main() {
   const localIdx = process.argv.indexOf('--local');
   const localDir = localIdx !== -1 ? process.argv[localIdx + 1] : null;
+  const force = process.argv.includes('--force');
+  const allowRemovals = process.argv.includes('--allow-removals');
   const source = localDir
     ? localSource()
-    : driveSource(await getAccessToken('https://www.googleapis.com/auth/drive.readonly'));
+    : cachedSource(
+      driveSource(await getAccessToken('https://www.googleapis.com/auth/drive.readonly')),
+      join(CACHE_DIR, 'files'),
+    );
+
+  const roots = Object.fromEntries(Object.entries(DRIVE_FOLDERS)
+    .map(([volcano, folderId]) => [volcano, localDir ? join(localDir, volcano) : folderId]));
+  const tree = await source.tree(Object.values(roots));
+  // Newest upload first, so a corrected re-upload wins over the run it replaces.
+  const uploads = Object.entries(roots)
+    .flatMap(([volcano, root]) => findUploads(tree, root, volcano))
+    .sort((a, b) => b.uploaded.localeCompare(a.uploaded) || a.path.localeCompare(b.path));
+
+  const print = await fingerprint(uploads);
+  if (!localDir && !force && await isBuilt(print)) {
+    console.log(`no changes (${uploads.length} uploads)`);
+    return;
+  }
 
   // Convert everything in memory first so a Drive failure leaves the
   // previously published models untouched.
   const models = {};
   const outputs = [];
-  for (const [volcano, folderId] of Object.entries(DRIVE_FOLDERS)) {
-    const shapefiles = await collect(source, localDir ? join(localDir, volcano) : folderId, volcano);
+  const contents = await readUploads(source, uploads);
+  for (const volcano of Object.keys(DRIVE_FOLDERS)) {
+    const shapefiles = contents.filter((_, i) => uploads[i].volcano === volcano).flat();
     const list = (models[volcano] = []);
     for (const shapefile of shapefiles) {
       const result = convert(volcano, shapefile);
       if (!result) continue;
       if (list.some(m => m.id === result.entry.id)) {
-        console.warn(`[dupe] ${shapefile.origin} is the same run as an earlier file; keeping the first`);
+        console.warn(`[dupe] ${shapefile.origin} is the same run as a newer upload; keeping the newer one`);
         continue;
       }
       list.push(result.entry);
@@ -232,13 +339,28 @@ async function main() {
     }
   }
 
-  await rm(OUT_DIR, { recursive: true, force: true });
+  if (!allowRemovals) await checkRemovals(models);
+
+  // Models first, then the manifest, then deletions, so every model the
+  // published manifest lists exists throughout.
   await mkdir(OUT_DIR, { recursive: true });
+  let written = 0;
   for (const { entry, geojson } of outputs) {
-    await writeFile(join(OUT_DIR, `${entry.id}.geojson`), JSON.stringify(geojson));
+    if (await writeIfChanged(join(OUT_DIR, `${entry.id}.geojson`), JSON.stringify(geojson))) written++;
   }
-  await writeFile(MANIFEST, JSON.stringify({ models }, null, 2) + '\n');
-  console.log(`wrote ${outputs.length} model(s) → ${MANIFEST}`);
+  const manifest = JSON.stringify({ models }, null, 2) + '\n';
+  await writeIfChanged(MANIFEST, manifest);
+  const keep = new Set(outputs.map(o => `${o.entry.id}.geojson`));
+  const stale = (await readdir(OUT_DIR)).filter(name => !keep.has(name));
+  for (const name of stale) await rm(join(OUT_DIR, name));
+
+  if (!localDir) {
+    await source.prune();
+    await mkdir(CACHE_DIR, { recursive: true });
+    await writeFile(STATE, JSON.stringify({ fingerprint: print, manifest: sha256(manifest) }));
+    console.log(`downloaded ${source.downloads} file(s)`);
+  }
+  console.log(`${outputs.length} model(s): ${written} written, ${stale.length} removed → ${MANIFEST}`);
 }
 
 main().catch(err => {

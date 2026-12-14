@@ -13,6 +13,7 @@ PR numbers before 2026-11-23 refer to the original repo, `lebcstr/bulkan`.
 
 | Date | Change | PR |
 |---|---|---|
+| 2026-12-14 | Ash build downloads only new files, stops early when Drive is unchanged, and refuses large drops in models | `feat/ash-incremental-build` |
 | 2026-11-23 | Repo moved to `UPRI-NOAH/bulkan`; site now at upri-noah.github.io/bulkan | UPRI-NOAH/bulkan#1 |
 | 2026-11-20 | Taal hazard zones (Ballistics, Base Surge, Fissure); hazards named after their Drive folders; AM/PM ashfall labels | lebcstr/bulkan `feat/taal-hazard-zones` |
 | 2026-11-18 | Hard-coded risk radii replaced by Lahar / PDC / Lava Flow hazard zone maps, with school risk per zone | lebcstr/bulkan#10 |
