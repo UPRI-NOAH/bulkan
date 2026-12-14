@@ -36,6 +36,7 @@
 │   ├── validate-data.mjs  sanity checks run before snapshots are committed
 │   └── package.json
 ├── tests/
+│   ├── ash-refresh.mjs    browser checks for the ash panel's 60-second refresh
 │   ├── smoke.mjs          headless browser check used by CI
 │   ├── ash-build.test.mjs + fake-drive.mjs  ash build tests against a fake Drive
 │   └── package.json

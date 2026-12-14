@@ -9,12 +9,18 @@ const THICKNESS_RAMP = ['#67e8f9', '#a3e635', '#facc15', '#f59e0b', '#ea580c', '
 
 const SCHOOLS_PER_BAND = 100;
 
-const geojsonCache = {};
+const REFRESH_MS = 60_000;
+
+let geojsonCache = {};
 // Volcano → picked run, or scenario set for scheduled runs.
 const selectedRun = {};
 // Kept across volcanoes and dates so the same scenario stays up while browsing.
 const selectedScenario = { time: null, plumeKm: null };
 let manifestPromise = null;
+let manifestText = null;
+let refreshing = false;
+// Volcano and manifest entry on the map; null while one is loading.
+let shown = null;
 let renderToken = 0;
 let ashMap = null;
 let ashLayer = null;
@@ -241,17 +247,43 @@ function showEmpty(vol, message) {
   setHeader(vol);
 }
 
+async function fetchManifest() {
+  const res = await fetch(ASH_DEPOSIT_MANIFEST_URL, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.text();
+}
+
 function loadManifest() {
-  manifestPromise ||= fetch(ASH_DEPOSIT_MANIFEST_URL, { cache: 'no-cache' })
-    .then(res => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
+  manifestPromise ||= fetchManifest()
+    .then(text => {
+      manifestText = text;
+      return JSON.parse(text);
     })
     .catch(e => {
       manifestPromise = null;
       throw e;
     });
   return manifestPromise;
+}
+
+// Picks up newly published simulations while the page stays open.
+async function refreshManifest() {
+  if (document.hidden || refreshing || manifestText === null) return;
+  refreshing = true;
+  try {
+    const text = await fetchManifest();
+    if (text === manifestText) return;
+    const manifest = JSON.parse(text);
+    manifestPromise = Promise.resolve(manifest);
+    manifestText = text;
+    geojsonCache = {}; // a corrected run keeps its file name
+    await updateAshDeposit({ refresh: true });
+  } catch (e) {
+    // Keep what's on screen; the next check tries again.
+    console.warn('[ash-deposit] refresh failed:', e);
+  } finally {
+    refreshing = false;
+  }
 }
 
 // YYYY-MM-DD in Philippine time.
@@ -348,16 +380,18 @@ function drawCalendar() {
     </div>`;
 }
 
-function renderCalendar(vol, groups, group) {
+function renderCalendar(vol, groups, group, keepOpen = false) {
   const wrap = document.getElementById('ash-deposit-calendar');
   if (!wrap) return;
   const pop = document.getElementById('ash-calendar-pop');
   const trigger = document.getElementById('ash-calendar-trigger');
   wrap.classList.remove('hidden');
-  calendar = { vol, groups, group, month: group.date.slice(0, 7) };
+  const stayOpen = keepOpen && calendar?.vol === vol && !pop.classList.contains('hidden');
+  calendar = { vol, groups, group, month: stayOpen ? calendar.month : group.date.slice(0, 7) };
   trigger.textContent = `${formatDay(group.date)} ▾`;
   trigger.title = 'Pick a simulation date';
-  closeCalendar();
+  if (stayOpen) drawCalendar();
+  else closeCalendar();
 
   trigger.onclick = () => {
     const open = pop.classList.toggle('hidden') === false;
@@ -447,7 +481,7 @@ function renderScenarioToggles(vol, groups, group, model) {
 
 async function loadGeojson(url) {
   if (!geojsonCache[url]) {
-    const res = await fetch(url);
+    const res = await fetch(url, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     geojsonCache[url] = await res.json();
   }
@@ -466,32 +500,54 @@ export function initAshDepositMap() {
   }).addTo(ashMap);
   ashLayer = L.layerGroup().addTo(ashMap);
   updateAshDeposit();
+  setInterval(refreshManifest, REFRESH_MS);
+  document.addEventListener('visibilitychange', refreshManifest);
 }
 
-export async function updateAshDeposit() {
+// With `refresh`, the model on screen stays up unless its date is no longer the
+// one to show, and the map is only redrawn if the model changed.
+export async function updateAshDeposit({ refresh = false } = {}) {
   if (!ashMap) return;
   const vol = state.currentVolcano;
   const token = ++renderToken;
+  // If nothing is up yet, or another model is still loading, render as usual.
+  const previous = refresh && shown?.vol === vol ? shown.model : null;
 
-  ashLayer.clearLayers();
-  ashLegend?.remove();
-  ashLegend = null;
+  if (!previous) {
+    shown = null;
+    ashLayer.clearLayers();
+    ashLegend?.remove();
+    ashLegend = null;
+  }
 
   let model, geojson;
   try {
     const models = (await loadManifest()).models?.[vol] || [];
     if (token !== renderToken) return;
     if (models.length === 0) {
+      shown = null;
       showEmpty(vol, `No ash deposit model available for ${vol} Volcano.`);
       return;
     }
     const groups = groupRuns(models);
     const group = groups.find(g => g.id === selectedRun[vol]) || groups[0];
-    model = pickModel(group);
-    renderCalendar(vol, groups, group);
-    renderScenarioToggles(vol, groups, group, model);
+    model = group.models.find(m => m.id === previous?.id) || pickModel(group);
+    const renderControls = () => {
+      renderCalendar(vol, groups, group, refresh);
+      renderScenarioToggles(vol, groups, group, model);
+    };
+    if (previous && JSON.stringify(model) === JSON.stringify(previous)) {
+      renderControls();
+      return;
+    }
+    if (!previous) renderControls();
     geojson = await loadGeojson(model.url);
+    if (previous && token === renderToken) renderControls();
   } catch (e) {
+    if (previous) {
+      if (token === renderToken) manifestText = ''; // makes the next check retry
+      throw e;
+    }
     console.error(`[ash-deposit] failed to load ${vol} ash deposit model:`, e);
     if (token === renderToken) showEmpty(vol, `Ash deposit data for ${vol} Volcano is unavailable.`);
     return;
@@ -534,4 +590,5 @@ export async function updateAshDeposit() {
 
   ashLegend = makeLegend(values).addTo(ashMap);
   renderSchoolBox(schools, values, markers);
+  shown = { vol, model };
 }
