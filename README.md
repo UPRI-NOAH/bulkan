@@ -4,7 +4,7 @@ https://upri-noah.github.io/bulkan/
 
 Static dashboard that shows PHIVOLCS-style monitoring data (VEQ, Rockfall, PDC, SO₂, Plume), hazard zone maps (Lahar, PDC, Lava Flow, Ballistics, …) with the DepEd schools inside them, and a small chat helper.
 
-Volcano data refreshes once a day at about 09:00 PH time.
+Volcano data refreshes twice a day, at about 09:00 and 18:00 PH time. New ash simulations appear within minutes of being uploaded.
 
 **Developer docs:** [Layout](docs/LAYOUT.md) · [Architecture, build and deploy](docs/ARCHITECTURE.md) · [Progress and known gaps](docs/PROGRESS.md)
 
@@ -20,13 +20,14 @@ The **Ash Deposit Model** panel shows Ash3d final deposit thickness isopachs and
 
 Upload the Ash3d deposit shapefile to the volcano's Google Drive folder, as the downloaded `.zip`, a subfolder with the `depothik.*` files, or the `depothik.*` files directly.
 
-The daily **Sync Sheets Data** workflow (09:00 PH time) picks it up and redeploys. To publish immediately, run that workflow from the GitHub Actions tab.
+The server checks Drive every 5 minutes and publishes what's new, so a model usually appears within 5–7 minutes of the upload finishing. Pages that are already open pick it up by themselves within another minute. There is nothing to run by hand.
 
-- **Scheduled simulations:** name each run's `.zip`, subfolder or shapefile `<Volcano>-<MM>-<DD>-<YY>-<time>-<plume>KM`, e.g. `Kanlaon-11-03-26-8AM-5KM`. One date's runs (8AM and 8PM × 2, 3, 4, 5, 6 km) appear as one day in the calendar. A set that's missing some scenarios still shows, and the workflow log warns `N of 10 scenarios found`.
+- **Scheduled simulations:** name each run's `.zip`, subfolder or shapefile `<Volcano>-<MM>-<DD>-<YY>-<time>-<plume>KM`, e.g. `Kanlaon-11-03-26-8AM-5KM`. One date's runs (8AM and 8PM × 2, 3, 4, 5, 6 km) appear as one day in the calendar. A set that's missing some scenarios still shows, and the sync log warns `N of 10 scenarios found`.
 - Files that don't follow that naming are listed on their own: volcano, eruption time and run date are read from the shapefile itself.
 - Older Ash3d exports (`dp_mm.*`, columns `name`/`value`/`index` only) also work. They carry no eruption parameters, so the run date comes from the file timestamp and the model is titled "<Volcano> Ash3d Model · <date>".
-- A model whose volcano doesn't match its folder is skipped (see the workflow log).
-- Deleting a file from Drive removes that model on the next run.
+- A model whose volcano doesn't match its folder is skipped (see the sync log).
+- To correct a run, upload it again with the same name; the newest upload is used.
+- Deleting a file from Drive removes that model at the next check. Deleting more than 10% of a volcano's models at once is blocked as a precaution; see [Ash deposit build](docs/ARCHITECTURE.md#ash-deposit-build).
 
 The folders are private; share any new folder with the service account (see [Google access](docs/ARCHITECTURE.md#google-access)).
 
@@ -65,4 +66,4 @@ Upload one polygon shapefile per zone into its hazard's subfolder, as a `.zip` o
 - Shapefiles must be in **Web Mercator** (the ArcGIS default) or **WGS84 lon/lat**. Reproject anything else (e.g. UTM 51N) first.
 - Re-uploading a zone replaces it.
 
-Zones are **not** picked up by the daily sync. After uploading, the zones have to be rebuilt and redeployed; see [Hazard zone build](docs/ARCHITECTURE.md#hazard-zone-build).
+Zones are **not** picked up automatically. After uploading, the zones have to be rebuilt and redeployed; see [Hazard zone build](docs/ARCHITECTURE.md#hazard-zone-build).
