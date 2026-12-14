@@ -101,9 +101,10 @@ body{
   border-color:#ff4444;
   animation:stalta-glow 1.8s ease-in-out infinite;
 }
-.stalta-warning{
-  margin-top:0.6rem;
-  padding:0.4rem 0.6rem;
+.stalta-tag{
+  display:inline-block;
+  margin-top:0.5rem;
+  padding:0.2rem 0.5rem;
   border:1px solid rgba(255,68,68,0.4);
   border-radius:6px;
   background:rgba(255,68,68,0.12);
@@ -111,6 +112,53 @@ body{
   font-size:10px;
   font-weight:700;
   line-height:1.4;
+}
+.stalta-tag span{white-space:nowrap}
+/* Warning details, below the selected volcano's header */
+.stalta-details{
+  max-width:1600px;
+  margin:0 auto;
+  padding:0 2rem 1rem;
+}
+.stalta-detail{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:0.3rem 1.5rem;
+  padding:0.75rem 1.25rem;
+  border:1px solid rgba(255,68,68,0.4);
+  border-radius:8px;
+  background:rgba(255,68,68,0.12);
+  color:#ff6b6b;
+  font-size:12px;
+  line-height:1.5;
+}
+.stalta-signal span,
+.stalta-log span{white-space:nowrap}
+.stalta-log{
+  flex:0 0 100%;
+  margin-top:0.2rem;
+  padding-top:0.5rem;
+  border-top:1px solid rgba(255,68,68,0.25);
+  font-size:11px;
+}
+.stalta-eruption{color:#fff;font-weight:700}
+/* 14 days after the last signal: same warning, slightly dimmer */
+.vtab.stalta-watch,
+.vtab.stalta-watch:hover,
+.vtab.stalta-watch.active{
+  border-color:rgba(255,68,68,0.65);
+  animation-name:stalta-glow-dim;
+}
+.stalta-watch .stalta-tag,
+.stalta-detail.stalta-watch{
+  border-color:rgba(255,68,68,0.28);
+  background:rgba(255,68,68,0.08);
+  color:#e06666;
+}
+@keyframes stalta-glow-dim{
+  0%,100%{box-shadow:0 0 8px rgba(255,68,68,0.3),0 0 18px rgba(255,68,68,0.18)}
+  50%{box-shadow:0 0 14px rgba(255,68,68,0.55),0 0 30px rgba(255,68,68,0.3)}
 }
 @keyframes stalta-glow{
   0%,100%{box-shadow:0 0 10px rgba(255,68,68,0.5),0 0 22px rgba(255,68,68,0.3)}
@@ -227,6 +275,17 @@ button.ash-band-chip:disabled{opacity:0.45;cursor:default}
   .ash-band-chips{grid-template-columns:minmax(0,1fr)}
 }
 .last-update{padding:0 2rem 0.5rem;max-width:1600px;margin:0 auto;font-size:10px;color:var(--text3);text-align:right}
+/* Names the selected volcano above the content that follows it */
+.selected-volcano{max-width:1600px;margin:0 auto;padding:0 2rem 1rem}
+.selected-volcano h2{
+  padding-left:0.75rem;
+  border-left:4px solid var(--accent);
+  font-size:22px;
+  font-weight:700;
+  line-height:1.3;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
 .risk-zones-container{padding:0 2rem 2rem;max-width:1600px;margin:0 auto}
 .risk-zones-body{display:grid;grid-template-columns:1fr 280px;gap:1.5rem;align-items:start}
 .risk-coverage-chips{flex-shrink:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.3rem;margin-bottom:0.6rem}
@@ -721,7 +780,10 @@ button.ash-band-chip:disabled{opacity:0.45;cursor:default}
   .header-logo-noah{height:46px}
 
   .volcano-tabs{gap:0.75rem;padding:1.25rem 1rem 1rem}
+  .stalta-details{padding:0 1rem 1rem}
   .last-update{padding:0 1rem 0.5rem}
+  .selected-volcano{padding:0 1rem 0.75rem}
+  .selected-volcano h2{font-size:18px}
   .monitoring-container,
   .feeds-container,
   .main-container{grid-template-columns:1fr;gap:0;padding:0 1rem}

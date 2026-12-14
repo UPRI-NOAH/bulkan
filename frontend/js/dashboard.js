@@ -1,6 +1,7 @@
 import { state } from './state.js';
 import { VOLCANO_META } from './config.js';
 import { STALTA_THRESHOLD, isRecorded } from './charts.js';
+import { getStaltaSignal, STALTA_LOG_DAYS } from './stalta-signal.js';
 import { updateTrendChart, updateRadarChart, updateNavigationButtons } from './charts.js';
 import { updateMapMarkers } from './map.js';
 import { updateLiveFeeds } from './kanlaon-snapshot.js';
@@ -8,6 +9,8 @@ import { updateAshDeposit } from './ash-deposit.js';
 import { updateHazardZones } from './hazard-zones.js';
 
 export function render() {
+  document.getElementById('selected-volcano').textContent = `${state.currentVolcano} Volcano`;
+  renderStaltaDetails();
   renderTabs();
   renderParams();
   updateMapMarkers();
@@ -16,25 +19,60 @@ export function render() {
   updateNavigationButtons();
 }
 
+const daysAgo = n => `${n} day${n === 1 ? '' : 's'} ago`;
+
+// Card tag: the ratio is at the threshold now, or it was within the last 14 days.
+function staltaTagHtml(signal) {
+  if (!signal) return '';
+  const text = signal.status === 'active'
+    ? `STA/LTA ≥ ${STALTA_THRESHOLD.toFixed(1)}`
+    : `Recent STA/LTA signal · <span>${daysAgo(signal.daysSince)}</span>`;
+  return `<div class="stalta-tag">⚠ ${text}</div>`;
+}
+
+// Warning details for the selected volcano; hidden when it has no STA/LTA warning.
+function renderStaltaDetails() {
+  const el = document.getElementById('stalta-details');
+  const signal = getStaltaSignal(state.dashboardData[state.currentVolcano]);
+  el.hidden = !signal;
+  if (!signal) {
+    el.innerHTML = '';
+    return;
+  }
+  const ago = signal.daysSince === 0 ? '' : ` (${daysAgo(signal.daysSince)})`;
+  const first = signal.first === signal.last ? '' : `<span>First signal: ${signal.first}</span> | `;
+  const runs = signal.earlier.map(run => {
+    const days = run.first === run.last ? run.first : `${run.first} to ${run.last}`;
+    return `<span>${days} (peak ${run.peak.toFixed(2)})</span>`;
+  });
+  const earlier = runs.length === 0 ? ''
+    : `<div class="stalta-log">Earlier signals, past ${STALTA_LOG_DAYS} days: ${runs.join(' | ')}</div>`;
+  const count = signal.eruptions.length;
+  const eruption = count === 0 ? ''
+    : `<div class="stalta-eruption">${count === 1 ? 'Eruption' : 'Eruptions'} recorded: ${signal.eruptions.join(', ')}</div>`;
+  el.innerHTML = `
+    <div class="stalta-detail ${signal.status === 'watch' ? 'stalta-watch' : ''}">
+      <strong>Possible eruption from ${signal.possibleFrom} to ${signal.watchUntil}</strong>
+      ${eruption}
+      <div class="stalta-signal">${first}<span>Last signal: ${signal.last}${ago}</span> | <span>Warning until: ${signal.watchUntil}</span></div>
+      ${earlier}
+    </div>`;
+}
+
 function renderTabs() {
   const html = Object.keys(VOLCANO_META).map(vol => {
     const data = state.dashboardData[vol] || [];
     let level = 1;
     let date = 'N/A';
-    let stalta = NaN;
     if (data.length > 0) {
       const latest = data[data.length - 1];
       if (latest.AlertLevel) level = Math.round(parseFloat(latest.AlertLevel)) || 1;
       date = (latest.DATE || 'N/A').toString().substring(0, 10);
-      stalta = parseFloat(latest.STALTA);
     }
-    const staltaExceeded = stalta > STALTA_THRESHOLD;
+    const signal = getStaltaSignal(data);
     const levelClass = level === 1 ? 'level-1' : level === 2 ? 'level-2' : 'level-3';
     const isActive = vol === state.currentVolcano ? 'active' : '';
-    const staltaClass = staltaExceeded ? 'stalta-alert' : '';
-    const staltaWarning = staltaExceeded
-      ? `<div class="stalta-warning">STA/LTA &gt; ${STALTA_THRESHOLD.toFixed(1)}: possible eruption within 7–14 days</div>`
-      : '';
+    const staltaClass = !signal ? '' : signal.status === 'active' ? 'stalta-alert' : 'stalta-alert stalta-watch';
     return `
       <div class="vtab ${isActive} ${staltaClass}" onclick="selectVol('${vol}')" style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
         <div style="flex:1">
@@ -44,7 +82,7 @@ function renderTabs() {
           </h3>
           <p>${VOLCANO_META[vol].elevation} • ${VOLCANO_META[vol].type}</p>
           <p style="color:var(--text3);margin-top:0.3rem">As of: ${date}</p>
-          ${staltaWarning}
+          ${staltaTagHtml(signal)}
         </div>
         <div class="alert-badge ${levelClass}">${level}</div>
       </div>`;

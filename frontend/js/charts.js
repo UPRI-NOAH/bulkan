@@ -227,13 +227,15 @@ export function updateTrendChart() {
     if (group === 'events') eventsMax = Math.max(eventsMax, localMax);
     else if (group === 'so2') so2Max = localMax;
     else if (group === 'plume') plumeMax = localMax;
+    // VEQ is drawn as bars on its own tab, behind the STA/LTA line (higher order = further back).
+    const style = key === 'VEQ' && param === 'veq'
+      ? { type: 'bar', backgroundColor: color + '66', borderWidth: 1, order: 1 }
+      : { backgroundColor: color + '1a', tension: 0.4, fill: true };
     datasets.push({
       label,
       data: vals,
       borderColor: color,
-      backgroundColor: color + '1a',
-      tension: 0.4,
-      fill: true,
+      ...style,
       yAxisID: (group === 'so2' || group === 'plume') && param === 'all' ? 'y1' : 'y',
     });
   };
@@ -256,13 +258,12 @@ export function updateTrendChart() {
     hasStalta = staltaValues.length > 0;
     staltaMax = Math.max(STALTA_THRESHOLD, ...staltaValues);
     datasets.push({
-      type: 'bar',
       label: 'STA/LTA (ratio)',
       data: stalta,
       borderColor: '#ffa060',
-      backgroundColor: '#ffa06066',
-      borderWidth: 1,
-      order: 1,
+      backgroundColor: '#ffa0601a',
+      tension: 0.4,
+      fill: true,
       yAxisID: 'y1',
     });
     // Only draw the threshold line when the visible window has STA/LTA readings.
