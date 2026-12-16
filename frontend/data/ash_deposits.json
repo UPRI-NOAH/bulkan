@@ -2,6 +2,20 @@
   "models": {
     "Kanlaon": [
       {
+        "id": "kanlaon_20261215_8pm_2km",
+        "title": "Kanlaon 15 December 2026 · 8PM · 2 km plume",
+        "eruptionStart": "2026-12-15T12:00:00Z",
+        "runDate": "2026-12-16T02:57:00Z",
+        "scenario": {
+          "set": "kanlaon_20261215",
+          "setTitle": "Kanlaon 15 December 2026 Simulations",
+          "date": "2026-12-15",
+          "time": "8PM",
+          "plumeKm": 2
+        },
+        "url": "./data/ash/kanlaon_20261215_8pm_2km.geojson"
+      },
+      {
         "id": "kanlaon_20261215_8am_6km",
         "title": "Kanlaon 15 December 2026 · 8AM · 6 km plume",
         "eruptionStart": "2026-12-15T00:00:00Z",
