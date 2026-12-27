@@ -2,6 +2,34 @@
   "models": {
     "Kanlaon": [
       {
+        "id": "kanlaon_20261226_8am_4km",
+        "title": "Kanlaon 26 December 2026 · 8AM · 4 km plume",
+        "eruptionStart": "2026-12-26T00:00:00Z",
+        "runDate": "2026-12-27T12:53:00Z",
+        "scenario": {
+          "set": "kanlaon_20261226",
+          "setTitle": "Kanlaon 26 December 2026 Simulations",
+          "date": "2026-12-26",
+          "time": "8AM",
+          "plumeKm": 4
+        },
+        "url": "./data/ash/kanlaon_20261226_8am_4km.geojson"
+      },
+      {
+        "id": "kanlaon_20261226_8am_3km",
+        "title": "Kanlaon 26 December 2026 · 8AM · 3 km plume",
+        "eruptionStart": "2026-12-26T00:00:00Z",
+        "runDate": "2026-12-27T12:48:00Z",
+        "scenario": {
+          "set": "kanlaon_20261226",
+          "setTitle": "Kanlaon 26 December 2026 Simulations",
+          "date": "2026-12-26",
+          "time": "8AM",
+          "plumeKm": 3
+        },
+        "url": "./data/ash/kanlaon_20261226_8am_3km.geojson"
+      },
+      {
         "id": "kanlaon_20261226_8am_2km",
         "title": "Kanlaon 26 December 2026 · 8AM · 2 km plume",
         "eruptionStart": "2026-12-26T00:00:00Z",
