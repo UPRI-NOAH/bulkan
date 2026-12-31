@@ -142,6 +142,20 @@
         "url": "./data/ash/kanlaon_20261228_8am_2km.geojson"
       },
       {
+        "id": "kanlaon_20261227_8am_6km",
+        "title": "Kanlaon 27 December 2026 · 8AM · 6 km plume",
+        "eruptionStart": "2026-12-27T00:00:00Z",
+        "runDate": "2026-12-31T04:25:00Z",
+        "scenario": {
+          "set": "kanlaon_20261227",
+          "setTitle": "Kanlaon 27 December 2026 Simulations",
+          "date": "2026-12-27",
+          "time": "8AM",
+          "plumeKm": 6
+        },
+        "url": "./data/ash/kanlaon_20261227_8am_6km.geojson"
+      },
+      {
         "id": "kanlaon_20261227_8am_5km",
         "title": "Kanlaon 27 December 2026 · 8AM · 5 km plume",
         "eruptionStart": "2026-12-27T00:00:00Z",
