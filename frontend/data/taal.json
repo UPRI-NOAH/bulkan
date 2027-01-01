@@ -1,6 +1,6 @@
 {
   "volcano": "taal",
-  "syncedAt": "2026-12-31T10:00:05.680Z",
+  "syncedAt": "2027-01-01T01:00:37.467Z",
   "records": [
     {
       "DATE": "2020-01-12",
@@ -30491,6 +30491,18 @@
       "PDCEvents": "",
       "SO2Flux": 408,
       "PlumeHeight": 900,
+      "STALTA": "",
+      "eruption": 0
+    },
+    {
+      "DATE": "2026-12-31",
+      "AlertLevel": 1,
+      "VEQ": 13,
+      "VolcanicTremors": 0,
+      "Rockfall": "",
+      "PDCEvents": "",
+      "SO2Flux": 169,
+      "PlumeHeight": 1000,
       "STALTA": "",
       "eruption": 0
     }
